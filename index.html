@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111218">
+  <title>flolf.download — Mail</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+      <div class="brand-icon">
+        <i class="fa-solid fa-envelope"></i>
+      </div>
+      <div class="brand-name">
+        flolf<span>.download</span>
+      </div>
+    </div>
+
+    <button class="compose-btn" id="composeBtn">
+      <i class="fa-solid fa-pen"></i>
+      <span>Compose</span>
+    </button>
+
+    <div class="nav-label">MAIL</div>
+
+    <nav class="navigation">
+      <button class="nav-item active" data-folder="Inbox">
+        <i class="fa-solid fa-inbox"></i>
+        <span>Inbox</span>
+        <span class="nav-count" id="inboxCount">0</span>
+      </button>
+
+      <button class="nav-item" data-folder="Starred">
+        <i class="fa-regular fa-star"></i>
+        <span>Starred</span>
+      </button>
+
+      <button class="nav-item" data-folder="Sent">
+        <i class="fa-regular fa-paper-plane"></i>
+        <span>Sent</span>
+      </button>
+
+      <button class="nav-item" data-folder="Drafts">
+        <i class="fa-regular fa-file"></i>
+        <span>Drafts</span>
+        <span class="nav-count" id="draftCount">0</span>
+      </button>
+
+      <button class="nav-item" data-folder="Archive">
+        <i class="fa-solid fa-box-archive"></i>
+        <span>Archive</span>
+      </button>
+
+      <button class="nav-item" data-folder="Spam">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>Spam</span>
+      </button>
+
+      <button class="nav-item" data-folder="Trash">
+        <i class="fa-regular fa-trash-can"></i>
+        <span>Trash</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="account-card">
+        <div class="avatar">F</div>
+        <div class="account-info">
+          <strong>Flolf User</strong>
+          <span>user@flolf.download</span>
+        </div>
+        <i class="fa-solid fa-ellipsis"></i>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <header class="topbar">
+      <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div class="breadcrumb">
+        <span>Mail</span>
+        <i class="fa-solid fa-chevron-right"></i>
+        <strong id="currentFolder">Inbox</strong>
+      </div>
+
+      <div class="top-actions">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="searchInput" placeholder="Search emails..." type="search">
+          <kbd>⌘ K</kbd>
+        </div>
+
+        <button class="icon-btn" id="themeBtn" title="Toggle theme">
+          <i class="fa-regular fa-moon"></i>
+        </button>
+
+        <button class="icon-btn" title="Settings">
+          <i class="fa-solid fa-gear"></i>
+        </button>
+
+        <div class="avatar top-avatar">F</div>
+      </div>
+    </header>
+
+    <section class="mail-area">
+
+      <div class="mail-heading">
+        <div>
+          <h1 id="heading">Inbox</h1>
+          <p id="subheading">Your messages, all in one place.</p>
+        </div>
+
+        <div class="heading-actions">
+          <button class="icon-btn" id="refreshBtn" title="Refresh">
+            <i class="fa-solid fa-rotate"></i>
+          </button>
+          <button class="icon-btn" id="sortBtn" title="Sort">
+            <i class="fa-solid fa-arrow-down-wide-short"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter active" data-filter="all">All mail</button>
+        <button class="filter" data-filter="unread">Unread</button>
+        <button class="filter" data-filter="read">Read</button>
+      </div>
+
+      <div class="mail-list" id="mailList"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-icon">
+          <i class="fa-regular fa-envelope-open"></i>
+        </div>
+        <h3>Nothing here yet</h3>
+        <p>Your emails will appear here.</p>
+        <button class="compose-btn small" id="emptyCompose">
+          <i class="fa-solid fa-pen"></i> Compose email
+        </button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- EMAIL READER -->
+  <section class="reader" id="reader">
+    <div class="reader-empty">
+      <i class="fa-regular fa-envelope"></i>
+      <h3>Select an email</h3>
+      <p>Choose a message to read it here.</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- COMPOSE MODAL -->
+<div class="modal-backdrop" id="composeModal">
+  <div class="compose-window">
+
+    <div class="compose-header">
+      <strong>New message</strong>
+      <button class="icon-btn" id="closeCompose">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <form id="composeForm">
+
+      <input id="recipient" type="email" placeholder="To" required>
+      <input id="subject" type="text" placeholder="Subject" required>
+      <textarea id="messageBody" placeholder="Write your message..." required></textarea>
+
+      <div class="compose-footer">
+        <button class="send-btn" type="submit">
+          <i class="fa-solid fa-paper-plane"></i>
+          Send
+        </button>
+
+        <span id="draftStatus">Drafts are saved on this device</span>
+
+        <button type="button" class="icon-btn" id="discardDraft" title="Discard">
+          <i class="fa-regular fa-trash-can"></i>
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
