@@ -1,0 +1,15 @@
+{
+  "name": "flolf-download",
+  "version": "1.0.0",
+  "private": true,
+  "description": "flolf.download mail interface and Cloudflare Pages Functions",
+  "scripts": {
+    "dev": "wrangler pages dev .",
+    "deploy": "wrangler pages deploy .",
+    "d1:apply:local": "wrangler d1 migrations apply flolf-download --local",
+    "d1:apply:remote": "wrangler d1 migrations apply flolf-download --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
